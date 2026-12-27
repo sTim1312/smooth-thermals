@@ -91,6 +91,8 @@ fn detail(st: &State, i: Island) -> String {
     match i {
         Island::Memory if s.mem_total > 0 => format!("{}, {}", percent(s.mem_used as f32 / s.mem_total as f32), bytes(s.mem_used)),
         Island::Cpu => percent(s.cpu),
+        Island::CpuHeat => heat(s.cpu_heat),
+        Island::GpuHeat => heat(s.gpu_heat),
         Island::Disk => s.disks.first().map_or(String::new(), |d| match st.cfg.bar.disk {
             DiskShows::Free => format!("{}: {}", d.letter, tr("{} free").replace("{}", &bytes(d.free))),
             DiskShows::Activity => format!("{}: {}", d.letter, tr("{} active").replace("{}", &percent(d.busy))),
@@ -133,6 +135,8 @@ fn whole(st: &State, i: Island) -> Option<(String, Act)> {
         }),
         Island::Memory => w("Memory"),
         Island::Cpu => w("Processor"),
+        Island::CpuHeat => w("Processor temperature"),
+        Island::GpuHeat => w("Graphics card temperature"),
         Island::Disk => w("Disks"),
         Island::Network => w("Network"),
         Island::Ai => w("AI limits"),
@@ -152,6 +156,9 @@ fn on_bar(st: &State) -> impl Iterator<Item = (&smooth_core::usage::Plan, smooth
 
 pub fn percent(v: f32) -> String {
     smooth_core::i18n::percent((v.clamp(0.0, 1.0) * 100.0).round() as u32)
+}
+pub fn heat(t: Option<f32>) -> String {
+    t.map_or("–".into(), |t| format!("{t:.0} °C"))
 }
 pub fn load_color(c: &Palette, v: f32) -> Color {
     if v > 0.92 {
@@ -344,6 +351,20 @@ fn island(f: &mut Flow, st: &State, ctx: Ctx, i: Island) {
                     h.insert(0, 0.0);
                 }
                 ui.p.chart(rect(r.x, 11.0, r.w, r.h - 22.0), &h[h.len() - 30..], 1.6, load_color(&c, v), true);
+            });
+        }
+        Island::CpuHeat | Island::GpuHeat => {
+            let (name, t, h) = if i == Island::CpuHeat { ("CPU", st.stats.cpu_heat, &st.heat[0]) } else { ("GPU", st.stats.gpu_heat, &st.heat[1]) };
+            f.text(name, 12.5, 400, c.dim);
+            f.gap(7.0);
+            f.sized(&heat(t), "88 °C", 13.0, 600, c.text);
+            f.gap(8.0);
+            f.add(52.0, |ui, r| {
+                let mut h: Vec<f32> = h.iter().copied().collect();
+                while h.len() < 30 {
+                    h.insert(0, 0.0);
+                }
+                ui.p.chart(rect(r.x, 11.0, r.w, r.h - 22.0), &h[h.len() - 30..], 1.6, load_color(&c, t.unwrap_or(0.0) / 100.0), true);
             });
         }
         Island::Disk => {
