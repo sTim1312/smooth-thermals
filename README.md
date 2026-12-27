@@ -1,3 +1,73 @@
+# Smooth Thermals – a Smooth fork with temperatures on the bar
+
+*[English version below](#english)*
+
+<p align="center"><img src="docs/images/gpu-temperature-de.png" width="420" alt="Die GPU-Temperatur mit Verlaufskurve"></p>
+
+## Deutsch
+
+Inoffizieller Fork von [Smooth](https://github.com/fursonek/smooth), der Leiste für Windows 11 von fursonek. Geändert seit Dezember 2026.
+
+### Temperaturen in der Leiste
+
+Zwei neue Inseln im Stil der Prozessor-Insel, mit Wert und Verlaufskurve. Ein Klick öffnet die größere Ansicht. Über 80 °C wechselt die Kurve auf die Warnfarbe, über 92 °C auf Rot. Einschalten unter **Einstellungen → Leiste**, ab Werk sind beide aus.
+
+- **Grafikkarte:** kommt direkt von Windows, aus derselben Quelle wie im Task-Manager. Kein Zusatzprogramm nötig. Bei mehreren Karten zählt die heißeste.
+- **Prozessor:** Windows lässt nur Treiber an diesen Sensor. Die Insel zeigt deshalb den heißesten Kern aus [Core Temp](https://www.alcpu.com/CoreTemp/), solange das Programm läuft. Ohne Core Temp steht dort `–`.
+
+### Kein Schatten unter der Leiste
+
+Die Inseln der Leiste liegen flach auf dem Hintergrund. Geöffnete Fenster behalten ihren Schatten.
+
+### Nichts online und nichts gemerkt, bis du es einschaltest
+
+Die Suche nach neuen Versionen und die Liste der kopierten Dinge sind ab Werk aus. Beides lässt sich in den Einstellungen einschalten. Nach neuen Versionen fragt Smooth dann bei diesem Fork, nicht beim Original.
+
+### Hinweise
+
+- Der Fork basiert auf Smooth `0.6.0`, das Deutsch und 15 weitere Sprachen schon mitbringt. Die neuen Texte des Forks sind maschinell übersetzt.
+- Hier gibt es noch keine fertige `smooth.exe`: bitte selbst bauen, siehe [unten](#getting-it). Die Download-Links dort führen zum Original ohne die Änderungen.
+- Microsoft Defender hat einen früheren eigenen Build dieses Forks als `Trojan:Win32/Bearfoos.A!ml` gemeldet. Das ist vermutlich ein Fehlalarm der automatischen Erkennung, aber nicht bestätigt.
+- Getestet mit den Unit-Tests. Die Grafikkarten-Temperatur wurde auf einer Radeon RX 9070 XT geprüft, das Auslesen von Core Temp nur mit nachgebauten Daten.
+- Lizenz wie im Original: GPL 3.0, die Teile `motion`, `shapes` und `compose` unter MIT oder Apache 2.0.
+- Dieses Projekt steht in keiner Verbindung zu fursonek oder Microsoft.
+
+---
+
+## English
+
+Unofficial fork of [Smooth](https://github.com/fursonek/smooth), the bar for Windows 11 by fursonek. Changed since December 2026.
+
+### Temperatures on the bar
+
+<p align="center"><img src="docs/images/gpu-temperature-en.png" width="420" alt="The graphics card temperature with its curve"></p>
+
+Two new islands in the style of the processor island, with the value and its curve. A click opens the larger view. Above 80 °C the curve takes the warning colour, above 92 °C it turns red. Switch them on under **Settings → Bar**; both are off by default.
+
+- **Graphics card:** comes straight from Windows, from the same source as in Task Manager. No extra program needed. With several cards, the hottest one counts.
+- **Processor:** Windows lets only drivers read this sensor. The island shows the hottest core from [Core Temp](https://www.alcpu.com/CoreTemp/) while that program is running. Without Core Temp it shows `–`.
+
+### No shadow under the bar
+
+The islands of the bar lie flat on the background. Open panels keep their shadow.
+
+### Nothing online and nothing remembered until you switch it on
+
+Looking for new versions and the list of copied things are off by default. Both can be switched on in the settings. Smooth then asks this fork for new versions, not the original.
+
+### Notes
+
+- Based on Smooth `0.6.0`. The new texts of this fork are machine-translated.
+- There is no ready-made `smooth.exe` here yet: please build it yourself, see [below](#getting-it). The download links there lead to the original without the changes.
+- Microsoft Defender reported an earlier build of this fork as `Trojan:Win32/Bearfoos.A!ml`. This is probably a false alarm of the automatic detection, but that is not confirmed.
+- Tested with the unit tests. The graphics card temperature was checked on a Radeon RX 9070 XT, reading Core Temp only with made-up data.
+- Same licence as the original: GPL 3.0, with `motion`, `shapes` and `compose` under MIT or Apache 2.0.
+- This project is not affiliated with fursonek or Microsoft.
+
+---
+
+# Original README: Smooth
+
 <p align="center"><img src="docs/images/banner.webp" width="100%" alt="The bar over three wallpapers: its glass takes their colours while the pill shows music, a message and the volume"></p>
 <h1 align="center">Smooth</h1>
 <p align="center">A shell for Windows 11: a floating bar of glass islands, and one pill that grows into whatever you need.</p>
@@ -156,7 +226,7 @@ else talks to the network only once you switch it on:
 
 | | |
 |---|---|
-| New versions | nothing about you or your computer, to [GitHub](https://github.com/fursonek/smooth/releases) |
+| New versions | nothing about you or your computer, to [GitHub](https://github.com/sTim1312/smooth-thermals/releases) |
 | Weather | what you type to find your town, then its coordinates, to [Open-Meteo](https://open-meteo.com) |
 | GitHub activity | your public contributions page, once you enter a user name |
 | Calendars | the `.ics` addresses you add |
