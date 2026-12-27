@@ -194,6 +194,10 @@ impl Glass {
         self.frost.replace(Some(v));
         Ok(())
     }
+    /// Glass that casts no shadow, whatever its style.
+    pub fn flat(&self) -> Result<()> {
+        self.shadow.SetIsVisible(false)
+    }
     /// A formula in which `g` is the shape.
     fn expr(&self, e: &HSTRING) -> Result<ExpressionAnimation> {
         let x = self.gfx.compositor.CreateExpressionAnimationWithExpression(e)?;
