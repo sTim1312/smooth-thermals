@@ -784,6 +784,9 @@ impl App {
                 self.screen_time();
                 self.visible = on;
                 self.dirty |= topic::CLOCK;
+                if on {
+                    self.after(Tick::Display, 1500);
+                }
             }
             Ev::Power => {
                 if self.power() {
@@ -1274,10 +1277,13 @@ impl App {
             }
             for s in &mut self.screens {
                 s.check_strip(&self.st);
+                s.settle();
             }
             return;
         }
         self.start_over();
+        // The screens may still be waking up.
+        self.after(Tick::Display, 2000);
     }
     pub fn start_over(&mut self) {
         (self.shown, self.hover, self.pointer, self.focus, self.switch_cursor) = (Shown::default(), None, None, None, None);
