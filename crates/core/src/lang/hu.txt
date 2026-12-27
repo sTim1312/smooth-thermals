@@ -372,7 +372,7 @@ Login codes are forgotten when Smooth closes, unless you pin one. Notifications 
 Remember what I copy = Emlékezzen arra, amit másolok
 Passwords from password managers are always skipped = A jelszókezelőkből származó jelszavakat mindig kihagyja
 What goes online = Mi megy online
-GitHub is asked for new versions, unless you switch that off. The rest only if you switch it on: weather (Open-Meteo), calendars at the addresses you add, public contributions from GitHub. Web searches open in your browser. = A GitHubot kérdezi az új verziókról, hacsak ki nem kapcsolod. A többi csak akkor, ha bekapcsolod: időjárás (Open-Meteo), naptárak a hozzáadott címeken, nyilvános hozzájárulások a GitHubról. A webes keresések a böngésződben nyílnak meg.
+Nothing, unless you switch it on: new versions (GitHub), weather (Open-Meteo), calendars at the addresses you add, public contributions from GitHub. Web searches open in your browser. = Semmi, hacsak be nem kapcsolod: új verziók (GitHub), időjárás (Open-Meteo), naptárak a hozzáadott címeken, nyilvános hozzájárulások a GitHubról. A webes keresések a böngésződben nyílnak meg.
 Your data = Adataid
 Open folder = Mappa megnyitása
 Version = Verzió

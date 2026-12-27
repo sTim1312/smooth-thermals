@@ -373,7 +373,7 @@ Login codes are forgotten when Smooth closes, unless you pin one. Notifications 
 Remember what I copy = 복사한 항목 기억
 Passwords from password managers are always skipped = 암호 관리자의 암호는 항상 제외합니다.
 What goes online = 인터넷으로 전송되는 데이터
-GitHub is asked for new versions, unless you switch that off. The rest only if you switch it on: weather (Open-Meteo), calendars at the addresses you add, public contributions from GitHub. Web searches open in your browser. = 업데이트 확인을 끄지 않으면 GitHub에서 새 버전을 확인합니다. 날씨(Open-Meteo), 추가한 주소의 캘린더, GitHub 공개 기여 내역은 각 기능을 켠 경우에만 가져옵니다. 웹 검색은 브라우저에서 열립니다.
+Nothing, unless you switch it on: new versions (GitHub), weather (Open-Meteo), calendars at the addresses you add, public contributions from GitHub. Web searches open in your browser. = 켜지 않으면 아무것도 연결하지 않습니다: 새 버전(GitHub), 날씨(Open-Meteo), 추가한 주소의 캘린더, GitHub 공개 기여 내역. 웹 검색은 브라우저에서 열립니다.
 Your data = 내 데이터
 Open folder = 폴더 열기
 Version = 버전

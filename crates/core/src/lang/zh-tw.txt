@@ -374,7 +374,7 @@ Login codes are forgotten when Smooth closes, unless you pin one. Notifications 
 Remember what I copy = 記住我複製的內容
 Passwords from password managers are always skipped = 一律略過來自密碼管理工具的密碼
 What goes online = 會連上網路的功能
-GitHub is asked for new versions, unless you switch that off. The rest only if you switch it on: weather (Open-Meteo), calendars at the addresses you add, public contributions from GitHub. Web searches open in your browser. = Smooth 會向 GitHub 查詢新版本，你可以關閉這項功能。其餘功能只有在你開啟後才會連線：天氣（Open-Meteo）、你所新增網址的行事曆，以及 GitHub 的公開貢獻。網頁搜尋會在你的瀏覽器中開啟。
+Nothing, unless you switch it on: new versions (GitHub), weather (Open-Meteo), calendars at the addresses you add, public contributions from GitHub. Web searches open in your browser. = 除非你開啟，否則不會連線：新版本（GitHub）、天氣（Open-Meteo）、你所新增網址的行事曆、GitHub 的公開貢獻。網頁搜尋會在你的瀏覽器中開啟。
 Your data = 你的資料
 Open folder = 開啟資料夾
 Version = 版本

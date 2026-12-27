@@ -150,7 +150,7 @@ time at rest comes from reading the load for the islands every two seconds, and 
 
 ## Privacy
 
-There is no telemetry and no account. One thing is on from the start, and can be switched off under *Settings → About*: a few times a
+There is no telemetry and no account. Under *Settings → About* you can switch on that a few times a
 day Smooth asks GitHub whether there is a new version. GitHub sees what it sees of every visitor, an address and the name of the program. Everything
 else talks to the network only once you switch it on:
 
@@ -163,7 +163,7 @@ else talks to the network only once you switch it on:
 | AI plan limits | the `https://` addresses you add, if any |
 
 Login codes are found by looking at notifications on your computer, stay there, and are never written to the disk unless you
-pin one. The clipboard list, pictures included, is a folder on your computer and nothing else. It can be switched off, and
+pin one. The clipboard list, pictures included, is a folder on your computer and nothing else. It is off until you switch it on, and
 leaves out what password managers mark as private. AI plan limits come from files T3 Code, the Claude app and Codex keep on
 your computer and from the status line of Claude Code, which you can connect and disconnect in the settings; Smooth never
 signs in anywhere for them. The pictures of people in notifications come from the list of notifications Windows keeps, which

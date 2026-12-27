@@ -371,7 +371,7 @@ Login codes are forgotten when Smooth closes, unless you pin one. Notifications 
 Remember what I copy = Сохранять скопированное
 Passwords from password managers are always skipped = Пароли из менеджеров паролей всегда пропускаются
 What goes online = Что выходит в сеть
-GitHub is asked for new versions, unless you switch that off. The rest only if you switch it on: weather (Open-Meteo), calendars at the addresses you add, public contributions from GitHub. Web searches open in your browser. = GitHub проверяется на наличие обновлений, если вы это не отключили. Остальное подключается по вашему выбору: погода (Open-Meteo), календари по добавленным адресам, публичная активность GitHub. Поиск в интернете открывается в браузере
+Nothing, unless you switch it on: new versions (GitHub), weather (Open-Meteo), calendars at the addresses you add, public contributions from GitHub. Web searches open in your browser. = Ничего, пока вы это не включите: новые версии (GitHub), погода (Open-Meteo), календари по добавленным адресам, публичная активность GitHub. Поиск в интернете открывается в браузере
 Your data = Ваши данные
 Open folder = Открыть папку
 Version = Версия

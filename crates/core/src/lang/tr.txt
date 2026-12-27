@@ -374,7 +374,7 @@ Login codes are forgotten when Smooth closes, unless you pin one. Notifications 
 Remember what I copy = Kopyaladıklarımı hatırla
 Passwords from password managers are always skipped = Parola yöneticilerinden gelen parolalar her zaman atlanır
 What goes online = İnternete gidenler
-GitHub is asked for new versions, unless you switch that off. The rest only if you switch it on: weather (Open-Meteo), calendars at the addresses you add, public contributions from GitHub. Web searches open in your browser. = Kapatmadığınız sürece GitHub’dan yeni sürümler denetlenir. Hava durumu (Open-Meteo), eklediğiniz takvimler ve GitHub’daki herkese açık katkılar yalnızca siz etkinleştirirseniz alınır. Web aramaları tarayıcınızda açılır.
+Nothing, unless you switch it on: new versions (GitHub), weather (Open-Meteo), calendars at the addresses you add, public contributions from GitHub. Web searches open in your browser. = Siz etkinleştirmedikçe hiçbir şey: yeni sürümler (GitHub), hava durumu (Open-Meteo), eklediğiniz takvimler, GitHub’daki herkese açık katkılar. Web aramaları tarayıcınızda açılır.
 Your data = Verileriniz
 Open folder = Klasörü aç
 Version = Sürüm
