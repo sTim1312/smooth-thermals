@@ -554,6 +554,13 @@ impl Overlay {
         for s in self.bar.iter().map(|b| &b.1).chain([&self.pop, &self.sheet, &self.menu, &self.tip, &self.cargo].into_iter().flatten()) {
             let _ = s.glass.settle();
         }
+        // The islands come over the edge while the screen may still be off, so this gets stuck most of all.
+        for (i, s) in &self.bar {
+            let there = self.carriers.iter().find(|c| c.0 == *i).is_some_and(|c| c.1.settle().unwrap_or(false));
+            if there {
+                let _ = s.page.settle(self.scale);
+            }
+        }
     }
     /// Rebuild thumbnails only when their composition device has been lost.
     pub fn check_thumbs(&mut self) {

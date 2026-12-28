@@ -78,6 +78,8 @@ pub enum Tick {
     Save,
     Restyle,
     Display,
+    /// The screens have been on for a while: whatever got stuck in the dark is put in its place.
+    Settle,
     Trim,
     /// The second click of a double click on a tray icon did not come.
     TrayClick,
@@ -699,6 +701,11 @@ impl App {
             Tick::Save => self.save(),
             Tick::Restyle => self.restyle(),
             Tick::Display => self.rebuild(),
+            Tick::Settle => {
+                for s in &self.screens {
+                    s.settle();
+                }
+            }
             Tick::Trim => {
                 if self.shown.panel.is_none() {
                     self.thin_out();
@@ -786,6 +793,8 @@ impl App {
                 self.dirty |= topic::CLOCK;
                 if on {
                     self.after(Tick::Display, 1500);
+                    // An earlier look at the screens would swallow a later one, but this has to come late.
+                    self.later(Tick::Settle, 3000);
                 }
             }
             Ev::Power => {
@@ -1284,6 +1293,7 @@ impl App {
         self.start_over();
         // The screens may still be waking up.
         self.after(Tick::Display, 2000);
+        self.later(Tick::Settle, 3000);
     }
     pub fn start_over(&mut self) {
         (self.shown, self.hover, self.pointer, self.focus, self.switch_cursor) = (Shown::default(), None, None, None, None);

@@ -3,7 +3,7 @@
 use crate::state::{Field, State, What};
 use crate::ui::{draw_sprite, Ctx, Drawn, Out, Spot, Sprite, Ui};
 use crate::views;
-use smooth_compose::glass::{fade, go, scale, zoom};
+use smooth_compose::glass::{fade, go, put, scale, zoom};
 use smooth_compose::parts::{glide, soft_edges, Caret, Frame, Lens, Marquee, Wave};
 use smooth_compose::play;
 use smooth_compose::{Gfx, Glass, GlassStyle, Layer, Shape};
@@ -569,6 +569,19 @@ impl Page {
             let on = cx.motion.emerge((1.0 - far / 400.0).max(0.0));
             go(&p.visual, h!("Offset.Y"), on.map(|_| down), 0.0, on, after)?;
             scale(&p.visual, on.map(|_| 0.3), 1.0, on, after)?;
+        }
+        Ok(())
+    }
+    /// After the screen was off: no picture may be left small, or on its way.
+    pub fn settle(&self, k: f32) -> Result<()> {
+        for (key, l) in &self.sprites {
+            let Some((holder, p)) = &l.pic else { continue };
+            put(&p.visual, h!("Offset.Y"), 0.0)?;
+            scale(&p.visual, None, 1.0, None, Duration::ZERO)?;
+            if self.held.as_ref() != Some(key) {
+                let r = px(l.sprite.r, k);
+                glide(holder, r.x, r.y, None)?;
+            }
         }
         Ok(())
     }

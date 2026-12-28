@@ -320,6 +320,10 @@ impl Glass {
                 drive(&self.gfx.compositor, &self.props, name, a, to, None, now)?;
             }
         }
+        if self.visible.get() && !self.pressed.get() {
+            put(&self.root, h!("Offset.Y"), self.lifted.get())?;
+            scale(&self.root, None, 1.0, None, Duration::ZERO)?;
+        }
         Ok(())
     }
     /// Where it is on screen right now.
